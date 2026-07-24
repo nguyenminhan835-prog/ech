@@ -7,10 +7,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Moo+Lah+Lah&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #FBF9F5;      /* Màu kem nhẹ nhàng */
-            --primary-color: #E8D3C7; /* Màu be hồng nhạt (tone 1) */
-            --accent-color: #D4B2A7;  /* Màu hồng đất ấm (tone 2) */
-            --text-color: #6A605A;    /* Màu chữ nâu dịu */
+            --bg-color: #FBF9F5;      
+            --primary-color: #F0D9E4; /* Mountain Heather */
+            --accent-color: #C1A0AC;  /* Decanting */
+            --dark-color: #806C79;    /* Moonscape */
+            --text-color: #6A605A;    
             --white: #FFFFFF;
         }
 
@@ -42,8 +43,8 @@
             background-image: 
                 radial-gradient(circle at 10% 20%, var(--accent-color) 3px, transparent 4px),
                 radial-gradient(circle at 85% 15%, var(--primary-color) 4px, transparent 5px),
-                radial-gradient(circle at 50% 80%, var(--accent-color) 3px, transparent 4px),
-                radial-gradient(circle at 90% 70%, var(--primary-color) 5px, transparent 6px);
+                radial-gradient(circle at 50% 80%, var(--dark-color) 3px, transparent 4px),
+                radial-gradient(circle at 90% 70%, var(--accent-color) 5px, transparent 6px);
         }
 
         /* Header */
@@ -59,7 +60,7 @@
             background-color: rgba(251, 249, 245, 0.85);
             backdrop-filter: blur(8px);
             z-index: 1000;
-            border-bottom: 1px solid rgba(212, 178, 167, 0.2);
+            border-bottom: 1px solid rgba(193, 160, 172, 0.2);
         }
 
         .logo-area {
@@ -71,7 +72,7 @@
         .brand-name {
             font-family: 'Moo Lah Lah', cursive;
             font-size: 2.2rem;
-            color: var(--accent-color);
+            color: var(--dark-color);
             letter-spacing: 1px;
         }
 
@@ -122,7 +123,7 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
-            align-items: center.
+            align-items: center;
             text-align: center;
             padding: 0 20px;
             position: relative;
@@ -140,7 +141,7 @@
         .hero h1 span.logo-ech {
             font-family: 'Moo Lah Lah', cursive;
             font-size: 3rem;
-            color: var(--accent-color);
+            color: var(--dark-color);
             display: inline-block;
             vertical-align: middle;
         }
@@ -148,20 +149,30 @@
         .hero p.slogan {
             font-size: 1.1rem;
             letter-spacing: 3px;
-            color: #8C7C75;
+            color: var(--dark-color);
             margin-bottom: 30px;
             text-transform: lowercase;
+            font-weight: 500;
         }
 
         .hero-desc {
-            max-width: 600px;
+            max-width: 650px;
             font-size: 0.95rem;
             line-height: 1.8;
             color: #7A6E67;
-            background: rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.7);
             padding: 25px;
             border-radius: 15px;
             box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            border: 1px solid rgba(240, 217, 228, 0.5);
+        }
+
+        .hero-desc .logo-ech-inline {
+            font-family: 'Moo Lah Lah', cursive;
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            display: inline-block;
+            vertical-align: middle;
         }
 
         /* Products Section */
@@ -179,6 +190,7 @@
             font-weight: 500;
             margin-bottom: 50px;
             letter-spacing: 1px;
+            color: var(--dark-color);
         }
 
         .product-grid {
@@ -196,7 +208,7 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            border: 1px solid rgba(232, 211, 199, 0.4);
+            border: 1px solid rgba(240, 217, 228, 0.6);
         }
 
         .product-card:hover {
@@ -211,9 +223,10 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #8C7C75;
+            color: var(--dark-color);
             font-size: 0.9rem;
             position: relative;
+            font-weight: 500;
         }
 
         .product-info {
@@ -225,6 +238,7 @@
             font-size: 1rem;
             font-weight: 600;
             margin-bottom: 8px;
+            color: var(--dark-color);
         }
 
         .product-desc {
@@ -251,12 +265,12 @@
             border: none;
             padding: 8px 16px;
             border-radius: 20px;
-            color: var(--text-color);
+            color: var(--dark-color);
             font-size: 0.85rem;
             cursor: pointer;
             font-family: 'Quicksand', sans-serif;
-            font-weight: 500;
-            transition: background 0.3s;
+            font-weight: 600;
+            transition: background 0.3s, color 0.3s;
         }
 
         .add-to-cart-btn:hover {
@@ -293,6 +307,11 @@
             margin-bottom: 20px;
         }
 
+        .cart-header h3 {
+            color: var(--dark-color);
+            font-weight: 600;
+        }
+
         .close-cart {
             background: none;
             border: none;
@@ -321,11 +340,12 @@
             margin-top: 15px;
             text-align: right;
             font-size: 1rem;
+            color: var(--dark-color);
         }
 
         .checkout-btn {
             width: 100%;
-            background-color: var(--accent-color);
+            background-color: var(--dark-color);
             color: var(--white);
             border: none;
             padding: 12px;
@@ -344,11 +364,11 @@
         /* Hiệu ứng sao băng (Shooting Star Animation) */
         .shooting-star {
             position: fixed;
-            width: 4px;
-            height: 4px;
-            background: #fff;
+            width: 5px;
+            height: 5px;
+            background: var(--white);
             border-radius: 50%;
-            box-shadow: 0 0 10px 2px var(--accent-color);
+            box-shadow: 0 0 12px 3px var(--accent-color);
             pointer-events: none;
             z-index: 3000;
             animation: shoot 0.8s ease-out forwards;
@@ -371,7 +391,7 @@
             bottom: 30px;
             left: 50%;
             transform: translateX(-50%) translateY(100px);
-            background-color: var(--text-color);
+            background-color: var(--dark-color);
             color: var(--white);
             padding: 10px 20px;
             border-radius: 20px;
@@ -390,10 +410,10 @@
             text-align: center;
             padding: 40px;
             font-size: 0.85rem;
-            color: #8C7C75;
+            color: var(--dark-color);
             position: relative;
             z-index: 1;
-            border-top: 1px solid rgba(212, 178, 167, 0.2);
+            border-top: 1px solid rgba(193, 160, 172, 0.2);
         }
     </style>
 </head>
@@ -404,11 +424,11 @@
     <header>
         <div class="logo-area">
             <span class="brand-name">linhtinh</span>
-            <span class="store-sub">của <span style="font-family:'Moo Lah Lah'; font-size:1.4rem; color:var(--accent-color)">ếch</span></span>
+            <span class="store-sub">của <span style="font-family:'Moo Lah Lah'; font-size:1.4rem; color:var(--dark-color)">ếch</span></span>
         </div>
         <nav>
             <a href="#products">Sản phẩm</a>
-            <button class="cart-btn" id="cartBtn" onclick="toggleCart()">
+            <button class="cart-btn" id="cartBtn" onclick="toggleCart(event)">
                 🛒 <span class="cart-badge" id="cartBadge">0</span>
             </button>
         </nav>
@@ -418,7 +438,7 @@
         <h1>yêu từng điều nhỏ</h1>
         <p class="slogan">mộc mạc, nhỏ nhắn và xinh xắn</p>
         <div class="hero-desc">
-            Chúng tôi tin hạnh phúc thực sự nằm ở những chi tiết nhỏ. Không cầu kỳ, mỗi món đồ của <span class="logo-ech">ếch</span> đều giữ cho mình nét mộc mạc, dáng vẻ nhỏ nhắn, xinh xắn. Chỉ mong mỗi khi nhìn, bạn nhận được sự dễ chịu cùng khoảng lặng cho riêng mình.
+            Chúng tôi tin hạnh phúc thực sự nằm ở những chi tiết nhỏ. Không cầu kỳ, mỗi món đồ của <span class="logo-ech-inline">ếch</span> đều giữ cho mình nét mộc mạc, dáng vẻ nhỏ nhắn, xinh xắn. Chỉ mong mỗi khi nhìn, bạn nhận được sự dễ chịu cùng khoảng lặng cho riêng mình.
         </div>
     </section>
 
@@ -426,10 +446,10 @@
         <h2 class="section-title">Sản phẩm</h2>
         <div class="product-grid">
             <div class="product-card">
-                <div class="product-img">🌿 [Hình lược gỗ nhỏ]</div>
+                <div class="product-img">🌿 Lược gỗ bỏ túi</div>
                 <div class="product-info">
                     <div class="product-name">Lược gỗ bỏ túi mộc mạc</div>
-                    <div class="product-desc">Nhỏ gọn, chải êm dịu mái tóc mỗi chiều tan làm.</div>
+                    <div class="product-desc">Nhỏ gọn, chải êm dịu mái tóc mỗi chiều tan học.</div>
                 </div>
                 <div class="product-footer">
                     <span class="product-price">15.000đ</span>
@@ -438,7 +458,7 @@
             </div>
 
             <div class="product-card">
-                <div class="product-img">✏️ [Hình bút bi minimal]</div>
+                <div class="product-img">✏️ Bút bi mực êm</div>
                 <div class="product-info">
                     <div class="product-name">Bút bi mực êm nhẹ</div>
                     <div class="product-desc">Viết êm tay, mực ra đều cho trang nhật ký thêm xinh.</div>
@@ -450,7 +470,7 @@
             </div>
 
             <div class="product-card">
-                <div class="product-img">🖍️ [Hình bút highlight pastel]</div>
+                <div class="product-img">🖍️ Bút highlight pastel</div>
                 <div class="product-info">
                     <div class="product-name">Bút highlight pastel</div>
                     <div class="product-desc">Màu sắc dịu nhẹ, không gắt mắt, tô điểm ghi chú.</div>
@@ -462,7 +482,7 @@
             </div>
 
             <div class="product-card">
-                <div class="product-img">🪞 [Hình gương nhỏ xinh]</div>
+                <div class="product-img">🪞 Gương cầm tay mini</div>
                 <div class="product-info">
                     <div class="product-name">Gương cầm tay mini</div>
                     <div class="product-desc">Gương nhỏ xinh tiện lợi bỏ túi xách mỗi ngày.</div>
@@ -474,7 +494,7 @@
             </div>
 
             <div class="product-card">
-                <div class="product-img">☁️ [Hình khăn lau kính mềm]</div>
+                <div class="product-img">☁️ Khăn lau kính mềm</div>
                 <div class="product-info">
                     <div class="product-name">Khăn lau kính sợi mềm</div>
                     <div class="product-desc">Làm sạch kính và màn hình điện thoại nhẹ nhàng.</div>
@@ -490,7 +510,7 @@
     <div class="cart-modal" id="cartModal">
         <div class="cart-header">
             <h3>Giỏ hàng của ếch 🛒</h3>
-            <button class="close-cart" onclick="toggleCart()">✕</button>
+            <button class="close-cart" onclick="toggleCart(event)">✕</button>
         </div>
         <div class="cart-items" id="cartItemsContainer">
             <p style="text-align:center; color:#8C7C75; margin-top:30px; font-size:0.9rem;">Giỏ hàng đang trống, chọn vài món nhỏ xinh nhé ~</p>
@@ -510,27 +530,27 @@
     <script>
         let cart = [];
 
-        function toggleCart() {
+        function toggleCart(event) {
             const modal = document.getElementById('cartModal');
             modal.classList.toggle('open');
-            triggerShootingStar(event);
+            if (event) triggerShootingStar(event);
         }
 
-        // Hiệu ứng sao băng khi click vào giỏ hàng
+        // Hiệu ứng sao băng khi click vào giỏ hàng hoặc nút Thêm
         function triggerShootingStar(event) {
             if (!event) return;
             const rect = event.target.getBoundingClientRect();
             const startX = rect.left + rect.width / 2;
             const startY = rect.top + rect.height / 2;
 
-            for (let i = 0; i < 5; i++) {
+            for (let i = 0; i < 6; i++) {
                 const star = document.createElement('div');
                 star.classList.add('shooting-star');
                 star.style.left = startX + 'px';
                 star.style.top = startY + 'px';
 
                 const angle = Math.random() * Math.PI * 2;
-                const distance = 50 + Math.random() * 80;
+                const distance = 40 + Math.random() * 70;
                 const dx = Math.cos(angle) * distance;
                 const dy = Math.sin(angle) * distance;
 
@@ -578,10 +598,10 @@
                 html += `
                     <div class="cart-item">
                         <div>
-                            <div style="font-weight:600">${item.name}</div>
+                            <div style="font-weight:600; color:var(--dark-color)">${item.name}</div>
                             <div style="font-size:0.8rem; color:#8C7C75">${item.price.toLocaleString()}đ x ${item.quantity}</div>
                         </div>
-                        <button onclick="removeItem(${index})" style="background:none; border:none; color:#C8A298; cursor:pointer">Xóa</button>
+                        <button onclick="removeItem(${index})" style="background:none; border:none; color:#C1A0AC; cursor:pointer; font-weight:600">Xóa</button>
                     </div>
                 `;
             });
