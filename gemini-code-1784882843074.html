@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>linhtinh - yêu từng điều nhỏ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Moo+Lah+Lah&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #FBF9F5;      /* Màu kem nhẹ nhàng */
+            --primary-color: #E8D3C7; /* Màu be hồng nhạt (tone 1) */
+            --accent-color: #D4B2A7;  /* Màu hồng đất ấm (tone 2) */
+            --text-color: #6A605A;    /* Màu chữ nâu dịu */
+            --white: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Nền đồ vật linh tinh cắt nền mờ ảo */
+        .bg-decor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.12;
+            background-image: 
+                radial-gradient(circle at 10% 20%, var(--accent-color) 3px, transparent 4px),
+                radial-gradient(circle at 85% 15%, var(--primary-color) 4px, transparent 5px),
+                radial-gradient(circle at 50% 80%, var(--accent-color) 3px, transparent 4px),
+                radial-gradient(circle at 90% 70%, var(--primary-color) 5px, transparent 6px);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background-color: rgba(251, 249, 245, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 178, 167, 0.2);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+        }
+
+        .brand-name {
+            font-family: 'Moo Lah Lah', cursive;
+            font-size: 2.2rem;
+            color: var(--accent-color);
+            letter-spacing: 1px;
+        }
+
+        .store-sub {
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: lowercase;
+            color: var(--text-color);
+            font-weight: 500;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            margin-left: 25px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        .cart-btn {
+            position: relative;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.3rem;
+            margin-left: 25px;
+            padding: 5px;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -2px;
+            right: -6px;
+            background-color: var(--accent-color);
+            color: var(--white);
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 50%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center.
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .hero h1 span.logo-ech {
+            font-family: 'Moo Lah Lah', cursive;
+            font-size: 3rem;
+            color: var(--accent-color);
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .hero p.slogan {
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            color: #8C7C75;
+            margin-bottom: 30px;
+            text-transform: lowercase;
+        }
+
+        .hero-desc {
+            max-width: 600px;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: #7A6E67;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 80px 40px;
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 500;
+            margin-bottom: 50px;
+            letter-spacing: 1px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid rgba(232, 211, 199, 0.4);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8C7C75;
+            font-size: 0.9rem;
+            position: relative;
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product-name {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .product-desc {
+            font-size: 0.85rem;
+            color: #8C7C75;
+            margin-bottom: 15px;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px 20px 20px;
+        }
+
+        .product-price {
+            font-weight: 600;
+            color: var(--accent-color);
+            font-size: 0.95rem;
+        }
+
+        .add-to-cart-btn {
+            background-color: var(--primary-color);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            color: var(--text-color);
+            font-size: 0.85rem;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: var(--accent-color);
+            color: var(--white);
+        }
+
+        /* Cart Modal */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 350px;
+            height: 100%;
+            background-color: var(--white);
+            box-shadow: -5px 0 25px rgba(0,0,0,0.05);
+            z-index: 2000;
+            transition: right 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            padding: 25px;
+        }
+
+        .cart-modal.open {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+
+        .cart-items {
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            border-bottom: 1px dashed #f0f0f0;
+            padding-bottom: 10px;
+        }
+
+        .cart-total {
+            font-weight: 600;
+            margin-top: 15px;
+            text-align: right;
+            font-size: 1rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background-color: var(--accent-color);
+            color: var(--white);
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: opacity 0.3s;
+        }
+
+        .checkout-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Hiệu ứng sao băng (Shooting Star Animation) */
+        .shooting-star {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px var(--accent-color);
+            pointer-events: none;
+            z-index: 3000;
+            animation: shoot 0.8s ease-out forwards;
+        }
+
+        @keyframes shoot {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--dx), var(--dy)) scale(0.3);
+                opacity: 0;
+            }
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: var(--text-color);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.4s ease;
+            z-index: 4000;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px;
+            font-size: 0.85rem;
+            color: #8C7C75;
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid rgba(212, 178, 167, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-decor"></div>
+
+    <header>
+        <div class="logo-area">
+            <span class="brand-name">linhtinh</span>
+            <span class="store-sub">của <span style="font-family:'Moo Lah Lah'; font-size:1.4rem; color:var(--accent-color)">ếch</span></span>
+        </div>
+        <nav>
+            <a href="#products">Sản phẩm</a>
+            <button class="cart-btn" id="cartBtn" onclick="toggleCart()">
+                🛒 <span class="cart-badge" id="cartBadge">0</span>
+            </button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>yêu từng điều nhỏ</h1>
+        <p class="slogan">mộc mạc, nhỏ nhắn và xinh xắn</p>
+        <div class="hero-desc">
+            Chúng tôi tin hạnh phúc thực sự nằm ở những chi tiết nhỏ. Không cầu kỳ, mỗi món đồ của <span class="logo-ech">ếch</span> đều giữ cho mình nét mộc mạc, dáng vẻ nhỏ nhắn, xinh xắn. Chỉ mong mỗi khi nhìn, bạn nhận được sự dễ chịu cùng khoảng lặng cho riêng mình.
+        </div>
+    </section>
+
+    <section class="products-section" id="products">
+        <h2 class="section-title">Sản phẩm</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-img">🌿 [Hình lược gỗ nhỏ]</div>
+                <div class="product-info">
+                    <div class="product-name">Lược gỗ bỏ túi mộc mạc</div>
+                    <div class="product-desc">Nhỏ gọn, chải êm dịu mái tóc mỗi chiều tan làm.</div>
+                </div>
+                <div class="product-footer">
+                    <span class="product-price">15.000đ</span>
+                    <button class="add-to-cart-btn" onclick="addToCart('Lược gỗ bỏ túi', 15000, event)">Thêm</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">✏️ [Hình bút bi minimal]</div>
+                <div class="product-info">
+                    <div class="product-name">Bút bi mực êm nhẹ</div>
+                    <div class="product-desc">Viết êm tay, mực ra đều cho trang nhật ký thêm xinh.</div>
+                </div>
+                <div class="product-footer">
+                    <span class="product-price">10.000đ</span>
+                    <button class="add-to-cart-btn" onclick="addToCart('Bút bi mực êm', 10000, event)">Thêm</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">🖍️ [Hình bút highlight pastel]</div>
+                <div class="product-info">
+                    <div class="product-name">Bút highlight pastel</div>
+                    <div class="product-desc">Màu sắc dịu nhẹ, không gắt mắt, tô điểm ghi chú.</div>
+                </div>
+                <div class="product-footer">
+                    <span class="product-price">12.000đ</span>
+                    <button class="add-to-cart-btn" onclick="addToCart('Bút highlight pastel', 12000, event)">Thêm</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">🪞 [Hình gương nhỏ xinh]</div>
+                <div class="product-info">
+                    <div class="product-name">Gương cầm tay mini</div>
+                    <div class="product-desc">Gương nhỏ xinh tiện lợi bỏ túi xách mỗi ngày.</div>
+                </div>
+                <div class="product-footer">
+                    <span class="product-price">20.000đ</span>
+                    <button class="add-to-cart-btn" onclick="addToCart('Gương cầm tay mini', 20000, event)">Thêm</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">☁️ [Hình khăn lau kính mềm]</div>
+                <div class="product-info">
+                    <div class="product-name">Khăn lau kính sợi mềm</div>
+                    <div class="product-desc">Làm sạch kính và màn hình điện thoại nhẹ nhàng.</div>
+                </div>
+                <div class="product-footer">
+                    <span class="product-price">10.000đ</span>
+                    <button class="add-to-cart-btn" onclick="addToCart('Khăn lau kính sợi mềm', 10000, event)">Thêm</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h3>Giỏ hàng của ếch 🛒</h3>
+            <button class="close-cart" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cartItemsContainer">
+            <p style="text-align:center; color:#8C7C75; margin-top:30px; font-size:0.9rem;">Giỏ hàng đang trống, chọn vài món nhỏ xinh nhé ~</p>
+        </div>
+        <div id="cartFooter">
+            <div class="cart-total" id="cartTotal">Tổng: 0đ</div>
+            <button class="checkout-btn" onclick="checkout()">Gửi đơn hàng yêu thương</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toastNotification">Đã thêm vào giỏ hàng 🛒</div>
+
+    <footer>
+        © linhtinh - yêu từng điều nhỏ. Cảm ơn bạn vì đã ghé thăm quán nhỏ của ếch.
+    </footer>
+
+    <script>
+        let cart = [];
+
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            modal.classList.toggle('open');
+            triggerShootingStar(event);
+        }
+
+        // Hiệu ứng sao băng khi click vào giỏ hàng
+        function triggerShootingStar(event) {
+            if (!event) return;
+            const rect = event.target.getBoundingClientRect();
+            const startX = rect.left + rect.width / 2;
+            const startY = rect.top + rect.height / 2;
+
+            for (let i = 0; i < 5; i++) {
+                const star = document.createElement('div');
+                star.classList.add('shooting-star');
+                star.style.left = startX + 'px';
+                star.style.top = startY + 'px';
+
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 50 + Math.random() * 80;
+                const dx = Math.cos(angle) * distance;
+                const dy = Math.sin(angle) * distance;
+
+                star.style.setProperty('--dx', `${dx}px`);
+                star.style.setProperty('--dy', `${dy}px`);
+
+                document.body.appendChild(star);
+                setTimeout(() => star.remove(), 800);
+            }
+        }
+
+        function addToCart(name, price, event) {
+            triggerShootingStar(event);
+            
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name, price, quantity: 1 });
+            }
+            
+            updateCartUI();
+            showToast(`Đã thêm "${name}" vào giỏ hàng ✨`);
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cartItemsContainer');
+            const badge = document.getElementById('cartBadge');
+            const totalElement = document.getElementById('cartTotal');
+
+            let totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            badge.innerText = totalCount;
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:#8C7C75; margin-top:30px; font-size:0.9rem;">Giỏ hàng đang trống, chọn vài món nhỏ xinh nhé ~</p>';
+                totalElement.innerText = 'Tổng: 0đ';
+                return;
+            }
+
+            let html = '';
+            let totalMoney = 0;
+
+            cart.forEach((item, index) => {
+                totalMoney += item.price * item.quantity;
+                html += `
+                    <div class="cart-item">
+                        <div>
+                            <div style="font-weight:600">${item.name}</div>
+                            <div style="font-size:0.8rem; color:#8C7C75">${item.price.toLocaleString()}đ x ${item.quantity}</div>
+                        </div>
+                        <button onclick="removeItem(${index})" style="background:none; border:none; color:#C8A298; cursor:pointer">Xóa</button>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+            totalElement.innerText = `Tổng: ${totalMoney.toLocaleString()}đ`;
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            toast.innerText = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Giỏ hàng của bạn đang trống nhé ạ!');
+                return;
+            }
+            alert('Cảm ơn bạn đã gửi đơn hàng cho ếch! ếch sẽ gói ghém thật cẩn thận và gửi đến bạn nha 💌');
+            cart = [];
+            updateCartUI();
+            toggleCart();
+        }
+    </script>
+</body>
+</html>
